@@ -1,0 +1,67 @@
+Motivação para o Hub SSO
+
+=== TÓPICOS (para apresentação) ===
+
+Motivação:
+- Reduzir a fricção diária dos colaboradores ao acessar múltiplos sistemas
+- Eliminar logins repetitivos mesmo usando as mesmas credenciais
+- Centralizar o acesso aos portais em um único ponto organizado
+- Aumentar a segurança com autenticação de dois fatores sem prejudicar a usabilidade
+- Facilitar a gestão de acessos pela TI de forma centralizada
+
+Problema:
+- Todos os sistemas já usavam credenciais LDAP, mas cada portal exigia login separado
+- Usuário digitava usuário e senha repetidamente a cada sistema acessado
+- Sem sessão compartilhada entre os portais
+- Sistemas espalhados, sem ponto de acesso centralizado
+- Dificuldade em localizar o sistema desejado rapidamente
+
+Solução:
+- Integração do Keycloak ao LDAP corporativo
+- Implementação de SSO (Single Sign-On) — login único
+- Adição de autenticação de dois fatores (2FA) no login
+- Criação do Hub como portal centralizado de acesso
+
+Resultado:
+- Login único com 2FA — autentica uma vez, acessa tudo
+- 2FA aplicado só no login inicial, sem fricção ao navegar entre sistemas
+- Portais organizados por categorias em um só lugar
+- Busca rápida e favoritos para acesso ágil
+- Painel administrativo para gerenciar portais, grupos e visibilidade
+- Mesmas credenciais LDAP, agora com sessão unificada e segura
+
+Features (slide único — grid de prints com legenda curta):
+- Login SSO com 2FA                    [imagem: login-2fa.png]
+- Hub com cards de portais             [imagem: hub-portais.png]
+- Busca e filtro por categorias        [imagem: busca-categorias.png]
+- Favoritos                            [imagem: favoritos.png]
+- Tema claro/escuro                    [imagem: tema-dark-light.png]
+- Admin: Portais                       [imagem: admin-portais.png]
+- Admin: Grupos                        [imagem: admin-grupos.png]
+- Admin: Categorias                    [imagem: admin-categorias.png]
+- Admin: Usuários                      [imagem: admin-usuarios.png]
+- Geração de link de acesso            [imagem: gerar-link.png]
+
+  Dica: montar um grid 2x5 ou 3x4 com os prints pequenos + legenda embaixo de cada um.
+  Assim cabe tudo em 1 slide só.
+
+Dificuldades Enfrentadas:
+- Configuração do Keycloak com LDAP (mapeamento de atributos, sincronização de grupos)
+- Implementação do 2FA sem quebrar o fluxo de login existente
+- Gerenciamento de refresh de token com múltiplas abas abertas simultaneamente
+- Controle de sessão compartilhada entre portais com domínios diferentes
+- Tratamento de race conditions no refresh de token (resolvido com mutex)
+- Compatibilidade de cookies seguros (SameSite, Secure) entre ambientes HTTP e HTTPS
+- Persistência de favoritos offline (IndexedDB com fallback para LocalStorage)
+- Sincronização de grupos e usuários entre Keycloak e a base local
+
+
+=== TEXTO COMPLETO (para estudo) ===
+
+A motivação para o desenvolvimento do Hub SSO surgiu da necessidade de reduzir a fricção diária enfrentada pelos colaboradores ao acessar os diversos sistemas internos da empresa. Apesar de todos já utilizarem as mesmas credenciais LDAP, a ausência de uma sessão compartilhada obrigava o usuário a realizar login separadamente em cada portal, gerando retrabalho e perda de produtividade. Além disso, não havia um ponto centralizado de acesso, dificultando a localização rápida das ferramentas. O objetivo foi unificar a experiência de autenticação com SSO, adicionar uma camada de segurança com 2FA e oferecer um portal organizado para acesso a todos os sistemas.
+
+Em um ambiente corporativo com diversos sistemas internos, todos já utilizavam as mesmas credenciais do LDAP para autenticação. Porém, cada portal exigia que o usuário realizasse o login separadamente — digitando usuário e senha toda vez que acessava um sistema diferente. Não havia sessão compartilhada entre os portais, e os sistemas estavam espalhados sem um ponto de acesso centralizado, dificultando a localização rápida da ferramenta desejada.
+
+Para resolver essa fricção, foi realizada a integração do Keycloak ao LDAP corporativo, implementando o Single Sign-On (SSO) com autenticação de dois fatores (2FA). Com isso, o usuário passa a autenticar apenas uma vez, com dupla verificação, e obtém acesso a todos os portais sem precisar logar novamente. A camada extra de segurança do 2FA é aplicada somente no login inicial, sem impactar a experiência de navegação entre os sistemas.
+
+Junto ao SSO, foi criado o Hub — um portal centralizado que reúne todos os sistemas internos em um só lugar, organizados por categorias, com busca rápida e favoritos para acesso ágil. Também foi desenvolvido um painel administrativo para gerenciar portais, grupos de acesso e visibilidade dos sistemas. As credenciais continuam sendo as mesmas do LDAP, agora com sessão unificada e protegida por autenticação de dois fatores.

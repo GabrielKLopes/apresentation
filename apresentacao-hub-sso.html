@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Projeto HUB SSO - Verzel</title>
+    <link rel="icon" type="image/svg+xml" href="./logo_icon_verzel_white.svg" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: #0a0a1a;
+        color: #fff;
+        overflow: hidden;
+        height: 100vh;
+      }
+
+      .slide {
+        display: none;
+        width: 100vw;
+        height: 100vh;
+        padding: 60px 80px;
+        position: relative;
+        animation: fadeIn 0.4s ease;
+      }
+
+      .slide.active {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateX(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      /* Logo em todos os slides */
+      .slide-logo {
+        position: absolute;
+        bottom: 30px;
+        right: 40px;
+        height: 40px;
+        opacity: 0.8;
+      }
+
+      /* Slide 1 - Capa */
+      .slide-capa {
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(ellipse at center, #1a1a3e 0%, #0a0a1a 70%);
+        text-align: center;
+      }
+
+      .slide-capa::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+          radial-gradient(
+            circle at 20% 30%,
+            rgba(76, 175, 80, 0.1) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 80% 70%,
+            rgba(103, 58, 183, 0.1) 0%,
+            transparent 50%
+          );
+      }
+
+      .slide-capa .capa-logo {
+        height: 100px;
+        position: relative;
+        z-index: 1;
+        margin-bottom: 30px;
+      }
+
+      .slide-capa .subtitle {
+        font-size: 2.2rem;
+        color: #4caf50;
+        margin-top: 20px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .slide-capa .line {
+        width: 60px;
+        height: 4px;
+        background: #4caf50;
+        margin: 25px auto;
+        position: relative;
+        z-index: 1;
+      }
+
+      /* Headers dos slides */
+      .slide h2 {
+        font-size: 2.8rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+      }
+
+      .slide .header-line {
+        width: 50px;
+        height: 4px;
+        background: #4caf50;
+        margin-bottom: 40px;
+      }
+
+      /* Slide com conteúdo lado a lado */
+      .slide-split {
+        flex-direction: row !important;
+        align-items: center;
+        gap: 40px;
+      }
+
+      .slide-split .content {
+        flex: 1;
+      }
+
+      .slide-split .visual {
+        flex: 1.5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .slide-split .visual img {
+        width: 100%;
+        max-height: 85vh;
+        object-fit: contain;
+        border-radius: 12px;
+      }
+
+      /* Lista de tópicos */
+      .topics {
+        list-style: none;
+        padding: 0;
+      }
+
+      .topics li {
+        font-size: 1.3rem;
+        padding: 12px 0;
+        padding-left: 20px;
+        position: relative;
+        color: #e0e0e0;
+        line-height: 1.5;
+      }
+
+      .topics li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 8px;
+        height: 8px;
+        background: #4caf50;
+        border-radius: 50%;
+      }
+
+      /* Slide de features - grid com imagens */
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 15px;
+        width: 100%;
+        margin-top: 20px;
+        flex: 1;
+        align-content: center;
+      }
+
+      .feature-item {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        padding: 10px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        transition: all 0.3s ease;
+        overflow: hidden;
+        cursor: pointer;
+      }
+
+      .feature-item:hover {
+        background: rgba(76, 175, 80, 0.1);
+        border-color: #4caf50;
+        transform: translateY(-3px);
+      }
+
+      .feature-item img {
+        width: 100%;
+        max-height: 180px;
+        object-fit: contain;
+        border-radius: 8px;
+      }
+
+      .feature-item span {
+        font-size: 0.8rem;
+        color: #ccc;
+        line-height: 1.3;
+      }
+
+      .feature-item .placeholder {
+        width: 100%;
+        height: 120px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px dashed rgba(255, 255, 255, 0.15);
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #555;
+        font-size: 0.7rem;
+      }
+
+      /* Slide dificuldades */
+      .difficulties-list {
+        list-style: none;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px 40px;
+      }
+
+      .difficulties-list li {
+        font-size: 1.1rem;
+        padding: 15px 20px;
+        padding-left: 35px;
+        position: relative;
+        color: #e0e0e0;
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 8px;
+        border-left: 3px solid #ff5722;
+      }
+
+      .difficulties-list li::before {
+        content: "!";
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #ff5722;
+        font-weight: bold;
+        font-size: 1rem;
+      }
+
+      /* Slide solução - timeline */
+      .solution-items {
+        list-style: none;
+        padding-left: 30px;
+        border-left: 3px solid #4caf50;
+      }
+
+      .solution-items li {
+        font-size: 1.3rem;
+        padding: 15px 0 15px 25px;
+        position: relative;
+        color: #e0e0e0;
+      }
+
+      .solution-items li::before {
+        content: "";
+        position: absolute;
+        left: -9px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 14px;
+        height: 14px;
+        background: #4caf50;
+        border-radius: 50%;
+        border: 3px solid #0a0a1a;
+      }
+
+      /* Resultado - lista simples */
+      .result-list {
+        list-style: none;
+        padding: 0;
+      }
+
+      .result-list li {
+        font-size: 1.25rem;
+        padding: 14px 0;
+        padding-left: 20px;
+        position: relative;
+        color: #e0e0e0;
+        line-height: 1.5;
+      }
+
+      .result-list li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 8px;
+        height: 8px;
+        background: #4caf50;
+        border-radius: 50%;
+      }
+
+      /* Navegação */
+      .nav {
+        position: fixed;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 10px;
+        z-index: 100;
+      }
+
+      .nav button {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: #fff;
+        padding: 10px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 0.9rem;
+        transition: all 0.2s;
+      }
+
+      .nav button:hover {
+        background: rgba(76, 175, 80, 0.3);
+        border-color: #4caf50;
+      }
+
+      .nav .counter {
+        display: flex;
+        align-items: center;
+        padding: 0 15px;
+        color: #888;
+        font-size: 0.9rem;
+      }
+
+      /* Dots */
+      .dots {
+        position: fixed;
+        bottom: 80px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 8px;
+      }
+
+      .dots .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.2);
+        transition: all 0.3s;
+        cursor: pointer;
+      }
+
+      .dots .dot.active {
+        background: #4caf50;
+        transform: scale(1.3);
+      }
+
+      /* Lightbox para imagens */
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.92);
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s ease;
+      }
+
+      .lightbox.active {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .lightbox img {
+        width: 95vw;
+        height: 95vh;
+        object-fit: contain;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Lightbox para expandir imagens -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+      <img id="lightbox-img" src="" alt="Preview" />
+    </div>
+
+    <!-- Slide 1: Capa -->
+    <div class="slide slide-capa active" id="slide-1">
+      <!-- Coloque o caminho do logo aqui -->
+      <img
+        class="capa-logo"
+        src="./logo_icon_verzel_white.svg"
+        alt="Verzel Logo"
+      />
+      <div class="line"></div>
+      <p class="subtitle">Projeto HUB SSO</p>
+    </div>
+
+    <!-- Slide 2: Motivação -->
+    <div class="slide slide-split" id="slide-2">
+      <div class="content">
+        <h2>Motivação</h2>
+        <div class="header-line"></div>
+        <ul class="topics">
+          <li>
+            Reduzir o retrabalho diário dos colaboradores ao acessar múltiplos
+            sistemas
+          </li>
+          <li>
+            Eliminar logins repetitivos mesmo usando as mesmas credenciais
+          </li>
+          <li>Centralizar o acesso aos portais em um único ponto organizado</li>
+          <li>
+            Aumentar a segurança com autenticação de dois fatores sem prejudicar
+            a usabilidade
+          </li>
+          <li>Facilitar a gestão de acessos pela TI de forma centralizada</li>
+        </ul>
+      </div>
+      <div class="visual">
+        <img
+          src="https://media.giphy.com/media/GcSqyYa2aF8dy/giphy.gif"
+          alt="Just Do It"
+        />
+      </div>
+      <img class="slide-logo" src="./logo_icon_verzel_white.svg" alt="Verzel" />
+    </div>
+
+    <!-- Slide 3: Problema -->
+    <div class="slide" id="slide-3">
+      <h2>Problema</h2>
+      <div class="header-line"></div>
+      <ul class="topics">
+        <li>
+          Todos os sistemas já usavam credenciais LDAP, mas cada portal exigia
+          login separado
+        </li>
+        <li>
+          Usuário digitava usuário e senha repetidamente a cada sistema acessado
+        </li>
+        <li>Sem sessão compartilhada entre os portais</li>
+        <li>Sistemas espalhados, sem ponto de acesso centralizado</li>
+        <li>Dificuldade em localizar o sistema desejado rapidamente</li>
+      </ul>
+      <img class="slide-logo" src="./logo_icon_verzel_white.svg" alt="Verzel" />
+    </div>
+
+    <!-- Slide 4: Solução -->
+    <div class="slide" id="slide-4">
+      <h2>Solução</h2>
+      <div class="header-line"></div>
+      <ul class="solution-items">
+        <li>Integração do Keycloak ao LDAP corporativo</li>
+        <li>Implementação de SSO (Single Sign-On) — login único</li>
+        <li>Adição de autenticação de dois fatores (2FA) no login</li>
+        <li>Criação do Hub como portal centralizado de acesso</li>
+      </ul>
+      <img class="slide-logo" src="./logo_icon_verzel_white.svg" alt="Verzel" />
+    </div>
+
+    <!-- Slide 5: Resultado -->
+    <div class="slide" id="slide-5">
+      <h2>Resultado</h2>
+      <div class="header-line"></div>
+      <ul class="result-list">
+        <li>Login único com 2FA — autentica uma vez, acessa tudo</li>
+        <li>
+          2FA aplicado só no login inicial, sem atrito ao navegar entre sistemas
+        </li>
+        <li>Portais organizados por categorias em um só lugar</li>
+        <li>Busca rápida e favoritos para acesso ágil</li>
+        <li>
+          Painel administrativo para gerenciar portais, grupos e visibilidade
+        </li>
+        <li>Mesmas credenciais LDAP, agora com sessão unificada e segura</li>
+      </ul>
+      <img class="slide-logo" src="./logo_icon_verzel_white.svg" alt="Verzel" />
+    </div>
+
+    <!-- Slide 6: Features -->
+    <div class="slide" id="slide-6">
+      <h2>Features</h2>
+      <div class="header-line"></div>
+      <div class="features-grid">
+        <div class="feature-item" onclick="openLightbox(this.querySelector('img')?.src)">
+          <img src="./tela de login.png" alt="Tela de Login" />
+          <span>Tela de Login</span>
+        </div>
+        <div class="feature-item" onclick="openLightbox(this.querySelector('img')?.src)">
+          <img src="./cadastro otp.png" alt="Cadastro OTP" />
+          <span>Cadastro OTP (2FA)</span>
+        </div>
+        <div class="feature-item" onclick="openLightbox(this.querySelector('img')?.src)">
+          <img src="./tela de portais.png" alt="Tela de Portais" />
+          <span>Tela de Portais</span>
+        </div>
+        <div class="feature-item" onclick="openLightbox(this.querySelector('img')?.src)">
+          <img src="./sidebar.png" alt="Sidebar" />
+          <span>Sidebar</span>
+        </div>
+        <div class="feature-item" onclick="openLightbox(this.querySelector('img')?.src)">
+          <img src="./gerenciamento de portais.png" alt="Gerenciamento de Portais" />
+          <span>Gerenciamento de Portais</span>
+        </div>
+        <div class="feature-item" onclick="openLightbox(this.querySelector('img')?.src)">
+          <img src="./Gerenciamento de grupos.png" alt="Gerenciamento de Grupos" />
+          <span>Gerenciamento de Grupos</span>
+        </div>
+        <div class="feature-item" onclick="openLightbox(this.querySelector('img')?.src)">
+          <img src="./gerenciamento de categorias.png" alt="Gerenciamento de Categorias" />
+          <span>Gerenciamento de Categorias</span>
+        </div>
+        <div class="feature-item" onclick="openLightbox(this.querySelector('img')?.src)">
+          <img src="./Criar categoria.png" alt="Criar Categoria" />
+          <span>Criar Categoria</span>
+        </div>
+        <div class="feature-item" onclick="openLightbox(this.querySelector('img')?.src)">
+          <img src="./gerenciamento de usuarios.png" alt="Gerenciamento de Usuários" />
+          <span>Gerenciamento de Usuários</span>
+        </div>
+        <div class="feature-item" onclick="openLightbox(this.querySelector('img')?.src)">
+          <img src="./Criar usuario.png" alt="Criar Usuário" />
+          <span>Criar Usuário</span>
+        </div>
+        <div class="feature-item" onclick="openLightbox(this.querySelector('img')?.src)">
+          <img src="./gerar-link.png" alt="Gerar Link de Acesso" />
+          <span>Gerar Link de Acesso</span>
+        </div>
+      </div>
+      <img class="slide-logo" src="./logo_icon_verzel_white.svg" alt="Verzel" />
+    </div>
+
+    <!-- Slide 7: Dificuldades -->
+    <div class="slide" id="slide-7">
+      <h2>Dificuldades</h2>
+      <div class="header-line"></div>
+      <ul class="difficulties-list">
+        <li>
+          Configuração do Keycloak com LDAP (mapeamento de atributos, sync de
+          grupos)
+        </li>
+        <li>Implementação do 2FA sem quebrar o fluxo de login existente</li>
+        <li>Gerenciamento de refresh de token com múltiplas abas abertas</li>
+        <li>
+          Controle de sessão compartilhada entre portais com domínios diferentes
+        </li>
+        <li>Race conditions no refresh de token (resolvido com mutex)</li>
+        <li>
+          Compatibilidade de cookies (SameSite, Secure) entre HTTP e HTTPS
+        </li>
+        <li>
+          Persistência de favoritos offline (IndexedDB + fallback LocalStorage)
+        </li>
+        <li>Sincronização de grupos e usuários entre Keycloak e base local</li>
+      </ul>
+      <img class="slide-logo" src="./logo_icon_verzel_white.svg" alt="Verzel" />
+    </div>
+
+    <!-- Slide 8: Bônus -->
+    <div class="slide slide-split" id="slide-8">
+      <div class="content">
+        <h2>Bônus: Worker de Sincronização</h2>
+        <div class="header-line"></div>
+        <ul class="topics">
+          <li>Processo separado da API, dedicado a jobs em background</li>
+          <li>BullMQ + Redis como fila de processamento assíncrono</li>
+          <li>Sync full a cada hora + incremental a cada minuto</li>
+          <li>Busca em lotes de 999 registros com retry automático</li>
+          <li>Detecção de usuários órfãos (removidos do Keycloak)</li>
+          <li>Processamento sequencial para evitar race conditions</li>
+        </ul>
+      </div>
+      <div class="visual">
+        <img
+          src="./worker.png"
+          alt="Worker de Sincronização"
+          onclick="openLightbox(this.src)"
+        />
+      </div>
+      <img class="slide-logo" src="./logo_icon_verzel_white.svg" alt="Verzel" />
+    </div>
+
+    <!-- Navegação -->
+    <div class="dots" id="dots"></div>
+    <div class="nav">
+      <button onclick="prevSlide()">&#8592; Anterior</button>
+      <span class="counter" id="counter">1 / 8</span>
+      <button onclick="nextSlide()">Próximo &#8594;</button>
+    </div>
+
+    <script>
+      let current = 0;
+      const slides = document.querySelectorAll(".slide");
+      const total = slides.length;
+      const dotsContainer = document.getElementById("dots");
+      const counter = document.getElementById("counter");
+
+      // Criar dots
+      for (let i = 0; i < total; i++) {
+        const dot = document.createElement("div");
+        dot.className = "dot" + (i === 0 ? " active" : "");
+        dot.onclick = () => goToSlide(i);
+        dotsContainer.appendChild(dot);
+      }
+
+      function updateSlide() {
+        slides.forEach((s, i) => {
+          s.classList.toggle("active", i === current);
+        });
+        document.querySelectorAll(".dot").forEach((d, i) => {
+          d.classList.toggle("active", i === current);
+        });
+        counter.textContent = `${current + 1} / ${total}`;
+      }
+
+      function nextSlide() {
+        current = (current + 1) % total;
+        updateSlide();
+      }
+
+      function prevSlide() {
+        current = (current - 1 + total) % total;
+        updateSlide();
+      }
+
+      function goToSlide(i) {
+        current = i;
+        updateSlide();
+      }
+
+      // Lightbox
+      function openLightbox(src) {
+        if (!src) return;
+        document.getElementById("lightbox-img").src = src;
+        document.getElementById("lightbox").classList.add("active");
+      }
+
+      function closeLightbox() {
+        document.getElementById("lightbox").classList.remove("active");
+      }
+
+      // Navegação por teclado
+      document.addEventListener("keydown", (e) => {
+        // Fechar lightbox com Escape
+        if (e.key === "Escape") {
+          closeLightbox();
+          return;
+        }
+        if (e.key === "ArrowRight" || e.key === " ") {
+          e.preventDefault();
+          nextSlide();
+        }
+        if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          prevSlide();
+        }
+      });
+    </script>
+  </body>
+</html>
