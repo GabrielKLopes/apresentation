@@ -400,6 +400,105 @@
         object-fit: contain;
       }
 
+      /* Slide Próximos Passos */
+      .next-steps {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        margin-bottom: 30px;
+      }
+
+      .next-steps-col h3 {
+        font-size: 1.1rem;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid;
+      }
+
+      .next-steps-col h3.done {
+        color: #4caf50;
+        border-color: #4caf50;
+      }
+
+      .next-steps-col h3.pending {
+        color: #ff9800;
+        border-color: #ff9800;
+      }
+
+      .next-steps-col ul {
+        list-style: none;
+        padding: 0;
+      }
+
+      .next-steps-col ul li {
+        font-size: 1rem;
+        padding: 6px 0 6px 18px;
+        position: relative;
+        color: #e0e0e0;
+      }
+
+      .next-steps-col ul li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+      }
+
+      .next-steps-col.done ul li::before {
+        background: #4caf50;
+      }
+
+      .next-steps-col.pending ul li::before {
+        background: #ff9800;
+      }
+
+      .next-steps-col ul li .status {
+        display: inline-block;
+        font-size: 0.75rem;
+        color: #999;
+        margin-left: 8px;
+        font-style: italic;
+      }
+
+      .next-steps-develop h3 {
+        font-size: 1.1rem;
+        color: #64b5f6;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #64b5f6;
+      }
+
+      .next-steps-develop ul {
+        list-style: none;
+        padding: 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5px 30px;
+      }
+
+      .next-steps-develop ul li {
+        font-size: 1rem;
+        padding: 6px 0 6px 18px;
+        position: relative;
+        color: #e0e0e0;
+      }
+
+      .next-steps-develop ul li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 8px;
+        height: 8px;
+        background: #64b5f6;
+        border-radius: 50%;
+      }
+
       /* Responsivo - Tablet */
       @media (max-width: 768px) {
         body {
@@ -464,6 +563,14 @@
         .difficulties-list li {
           font-size: 0.95rem;
           padding: 12px 15px 12px 30px;
+        }
+
+        .next-steps {
+          gap: 20px;
+        }
+
+        .next-steps-develop ul {
+          grid-template-columns: 1fr;
         }
 
         .slide-logo {
@@ -540,6 +647,21 @@
 
         .solution-items {
           padding-left: 20px;
+        }
+
+        .next-steps {
+          grid-template-columns: 1fr;
+          gap: 15px;
+          margin-bottom: 20px;
+        }
+
+        .next-steps-col ul li,
+        .next-steps-develop ul li {
+          font-size: 0.85rem;
+        }
+
+        .next-steps-develop ul {
+          grid-template-columns: 1fr;
         }
 
         .slide-logo {
@@ -743,8 +865,46 @@
       <img class="slide-logo" src="./logo_icon_verzel_white.svg" alt="Verzel" />
     </div>
 
-    <!-- Slide 8: Bônus -->
-    <div class="slide slide-split" id="slide-8">
+    <!-- Slide 8: Próximos Passos -->
+    <div class="slide" id="slide-8">
+      <h2>Próximos Passos</h2>
+      <div class="header-line"></div>
+      <div class="next-steps">
+        <div class="next-steps-col done">
+          <h3 class="done">Integrações Concluídas</h3>
+          <ul>
+            <li>Portal Retaguarda</li>
+            <li>Portal de Cartões</li>
+            <li>Wiki</li>
+            <li>Grafana (Dev)</li>
+          </ul>
+        </div>
+        <div class="next-steps-col pending">
+          <h3 class="pending">Integrações Pendentes</h3>
+          <ul>
+            <li>Portal Conexão <span class="status">Aguardando refatoração</span></li>
+            <li>Siga <span class="status">Aguardando resolução do middleware</span></li>
+            <li>Senha Segura <span class="status">Aguardando refinamento</span></li>
+            <li>Verdana <span class="status">Aguardando liberação do plugin</span></li>
+            <li>Grafana Dados <span class="status">Aguardando liberação pra integrar</span></li>
+            <li>Grafana Gerência <span class="status">Aguardando aprovação na PR</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="next-steps-develop">
+        <h3>A Desenvolver</h3>
+        <ul>
+          <li>Integração com QR Code do FortiClient</li>
+          <li>Reset de senha</li>
+          <li>Reset de OTP</li>
+          <li>Vínculo chamado/ação</li>
+        </ul>
+      </div>
+      <img class="slide-logo" src="./logo_icon_verzel_white.svg" alt="Verzel" />
+    </div>
+
+    <!-- Slide 9: Bônus -->
+    <div class="slide slide-split" id="slide-9">
       <div class="content">
         <h2>Bônus: Worker de Sincronização</h2>
         <div class="header-line"></div>
@@ -771,7 +931,7 @@
     <div class="dots" id="dots"></div>
     <div class="nav">
       <button onclick="prevSlide()">&#8592; Anterior</button>
-      <span class="counter" id="counter">1 / 8</span>
+      <span class="counter" id="counter">1 / 9</span>
       <button onclick="nextSlide()">Próximo &#8594;</button>
     </div>
 
