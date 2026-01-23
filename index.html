@@ -499,6 +499,103 @@
         border-radius: 50%;
       }
 
+      /* Pipeline */
+      .pipeline-flow {
+        display: flex;
+        align-items: center;
+        gap: 0;
+      }
+
+      .pipeline-step {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        padding: 12px 14px;
+        flex: 1;
+        min-width: 0;
+      }
+
+      .pipeline-icon {
+        width: 28px;
+        height: 28px;
+        background: #4caf50;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 0.8rem;
+        flex-shrink: 0;
+      }
+
+      .pipeline-info {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+      }
+
+      .pipeline-info strong {
+        font-size: 0.85rem;
+        color: #fff;
+        white-space: nowrap;
+      }
+
+      .pipeline-info span {
+        font-size: 0.68rem;
+        color: #aaa;
+        line-height: 1.3;
+      }
+
+      .pipeline-arrow {
+        width: 16px;
+        height: 2px;
+        background: #4caf50;
+        position: relative;
+        flex-shrink: 0;
+      }
+
+      .pipeline-arrow::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        border: 3px solid transparent;
+        border-left: 5px solid #4caf50;
+      }
+
+      .pipeline-tag {
+        background: rgba(76, 175, 80, 0.15);
+        border: 1px solid #4caf50;
+        color: #4caf50;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 500;
+      }
+
+      .pipeline-images {
+        display: flex;
+        gap: 15px;
+        margin-top: 15px;
+        flex: 1;
+        min-height: 0;
+      }
+
+      .pipeline-images img {
+        flex: 1;
+        max-height: 200px;
+        object-fit: contain;
+        border-radius: 8px;
+        border: 1px dashed rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.03);
+        cursor: pointer;
+      }
+
       /* Responsivo - Tablet */
       @media (max-width: 768px) {
         body {
@@ -571,6 +668,32 @@
 
         .next-steps-develop ul {
           grid-template-columns: 1fr;
+        }
+
+        .pipeline-flow {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 8px;
+        }
+
+        .pipeline-arrow {
+          width: 2px;
+          height: 15px;
+          margin-left: 15px;
+        }
+
+        .pipeline-arrow::after {
+          right: auto;
+          left: 50%;
+          top: auto;
+          bottom: 0;
+          transform: translateX(-50%);
+          border: 4px solid transparent;
+          border-top: 6px solid #4caf50;
+        }
+
+        .pipeline-step {
+          padding: 10px 14px;
         }
 
         .slide-logo {
@@ -927,11 +1050,69 @@
       <img class="slide-logo" src="./logo_icon_verzel_white.svg" alt="Verzel" />
     </div>
 
+    <!-- Slide 10: Bônus Pipeline -->
+    <div class="slide" id="slide-10">
+      <h2>Bônus: Pipeline CI/CD</h2>
+      <div class="header-line"></div>
+      <p style="color: #ccc; margin-bottom: 20px; font-size: 1.1rem;">Deploy controlado via parâmetros — escolha o ambiente e a máquina de destino</p>
+      <div class="pipeline-flow">
+        <div class="pipeline-step">
+          <div class="pipeline-icon">1</div>
+          <div class="pipeline-info">
+            <strong>Parâmetro</strong>
+            <span>Escolha: HML, PROD-OSASCO ou PROD-VINHEDO</span>
+          </div>
+        </div>
+        <div class="pipeline-arrow"></div>
+        <div class="pipeline-step">
+          <div class="pipeline-icon">2</div>
+          <div class="pipeline-info">
+            <strong>Variable Groups</strong>
+            <span>Carrega variáveis conforme branch + ambiente</span>
+          </div>
+        </div>
+        <div class="pipeline-arrow"></div>
+        <div class="pipeline-step">
+          <div class="pipeline-icon">3</div>
+          <div class="pipeline-info">
+            <strong>Gerar .env</strong>
+            <span>replace-vars.sh injeta as variáveis no .env</span>
+          </div>
+        </div>
+        <div class="pipeline-arrow"></div>
+        <div class="pipeline-step">
+          <div class="pipeline-icon">4</div>
+          <div class="pipeline-info">
+            <strong>Build Temas</strong>
+            <span>npm ci + build + build:jar dos temas Keycloak</span>
+          </div>
+        </div>
+        <div class="pipeline-arrow"></div>
+        <div class="pipeline-step">
+          <div class="pipeline-icon">5</div>
+          <div class="pipeline-info">
+            <strong>Deploy</strong>
+            <span>docker compose up --build na máquina alvo</span>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top: 20px; display: flex; gap: 15px; flex-wrap: wrap; align-items: center;">
+        <div class="pipeline-tag">develop → HML</div>
+        <div class="pipeline-tag">main → PROD-OSASCO</div>
+        <div class="pipeline-tag">main → PROD-VINHEDO</div>
+      </div>
+      <div class="pipeline-images">
+        <img src="./pipeline dev.png" alt="Pipeline Dev" onclick="openLightbox(this.src)" />
+        <img src="./pipeline main.png" alt="Pipeline Main" onclick="openLightbox(this.src)" />
+      </div>
+      <img class="slide-logo" src="./logo_icon_verzel_white.svg" alt="Verzel" />
+    </div>
+
     <!-- Navegação -->
     <div class="dots" id="dots"></div>
     <div class="nav">
       <button onclick="prevSlide()">&#8592; Anterior</button>
-      <span class="counter" id="counter">1 / 9</span>
+      <span class="counter" id="counter">1 / 10</span>
       <button onclick="nextSlide()">Próximo &#8594;</button>
     </div>
 
